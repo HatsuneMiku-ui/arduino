@@ -1,0 +1,21 @@
+import serial
+
+ser = serial.Serial('/dev/serial0', 9600)
+
+while True:
+    line = ser.readline().decode().strip()
+    
+    if line:
+        try:
+            parts = line.split("|")
+            
+            humidity = float(parts[0].split("=")[1])
+            temperature = float(parts[1].split("=")[1])
+            light = int(parts[2].split("=")[1])
+            
+            print("Humidité :", humidity, "%")
+            print("Température", temperature, "°C")
+            print("Luminosité :", light)
+            
+        except:
+            print("Erreur :", line)
